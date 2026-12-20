@@ -30,8 +30,8 @@ description: >-
 1. **定体裁**：选 `critique | tech | banter | readme`，读 [references/modes.md](references/modes.md)（后三类默认 **0 歪楼链**，禁把排查笔记写成相声）。
 2. **只采 Tier-1**：在 [corpus/INDEX.md](corpus/INDEX.md) 挑 2~3 篇同体裁 Tier-1 读气口；隔离 `_github_voice.md` L1135+ `NoSteveModel` 及合著润色段。
 3. **先进梗（`critique` 必做）**：读 [references/memes-and-links.md](references/memes-and-links.md)；有网必搜简中最新后现代解构梗，用拆字截胡、反义糊脸、跨次元同名造新链，禁说明书维基直链。
-4. **处刑图与真梗图（`critique` 必做）**：长篇插 **3~6 张（2~4 张/k）** 原生网页/源码截屏 + 真包浆梗图。必跑 `node scripts/meme-image.mjs search "<梗词>" --download <目录>` 并**用 `read_file` 亲眼审片**，外链用过 `Referer` 校验的 `embedUrl` 或本地实图。**禁写代码自绘几何小人、爆炸贴纸或高对比撞色框**（素拼只准白底粘真截图+真照片+1px 细黑框）。`alt` 仅写 `![1](...)`/`![Image](...)`；半数配紧邻冷面 `> 图注`（6~25 字常省句号），半数裸砸收尾，禁 `如图所示`/`图1：`。
-5. **自查**：跑 `node scripts/lint-cubk.mjs --mode <critique|tech|banter|readme> <file>` 清零 `errors` 并核查 `warnings`。
+4. **处刑图与真梗图（`critique` 必做）**：长篇插 **3~6 张（2~4 张/k）** 原生网页/源码截屏 + 真包浆梗图。必跑 `cargo meme search "<梗词>" --download <目录>` 并**用 `read_file` 亲眼审片**，外链用过 `Referer` 校验的 `embedUrl` 或本地实图。**禁写代码自绘几何小人、爆炸贴纸或高对比撞色框**（素拼只准白底粘真截图+真照片+1px 细黑框）。`alt` 仅写 `![1](...)`/`![Image](...)`；半数配紧邻冷面 `> 图注`（6~25 字常省句号），半数裸砸收尾，禁 `如图所示`/`图1：`。
+5. **自查**：跑 `cargo lint --mode <critique|tech|banter|readme> <file>` 清零 `errors` 并核查 `warnings`。
 
 ## 禁演红线（反引号内为反例）
 

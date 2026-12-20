@@ -114,8 +114,8 @@ cubk 在 `Discussion #69`（`corpus/_github_voice.md` 的 `D18`）说过 `不被
 
 严禁凭记忆瞎编图片 URL，必须走实测工具链:
 
-- **搜图与下载**: `node scripts/meme-image.mjs search "<当下热梗词>" --limit 5 --download <scratch_dir>`（优先最新简中梗词; 环境若挂有本地表情包 MCP 可联用）。
-- **防盗链验活**: `node scripts/meme-image.mjs verify <url_or_path...>`，外链**必须采用通过 `Referer` 免防盗链校验的 `embedUrl`**，或使用下载落盘后的本地发布静态路径。
+- **搜图与下载**: `cargo meme search "<当下热梗词>" --limit 5 --download <scratch_dir>`（优先最新简中梗词; 环境若挂有本地表情包 MCP 可联用）。
+- **防盗链验活**: `cargo meme verify <url_or_path...>`，外链**必须采用通过 `Referer` 免防盗链校验的 `embedUrl`**，或使用下载落盘后的本地发布静态路径。
 - **多模态亲眼审片**: 下载完**必须用 `read_file` 亲眼查看每一张候选图画面**，淘汰低相关、字糊到看不清或带巨型水印的废片。
 
 四不准红线:

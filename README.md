@@ -19,6 +19,8 @@
 >写完可以跑一遍自带检查脚本，有红牌报错原地改净：
 
 ```bash
-node scripts/lint-cubk.mjs --mode critique path/to/post.md
+cargo lint --mode critique path/to/post.md
 # 可选 mode: tech | critique | banter | readme | doc
 ```
+
+使用螃蟹构建
