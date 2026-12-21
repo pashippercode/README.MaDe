@@ -260,14 +260,14 @@ describe('分体裁 --mode 真分流与软漂移 warnings', () => {
   });
 });
 
-describe('语料库 36 篇真原文回归与仓库自检门禁', () => {
-  it('corpus/ 36 篇博客原文按体裁回归：35/36 零红牌（含合著技术报告），唯一例外为 stop-rewriting 未加 > 的 CoreSwap AI 宣传文案引用', () => {
+describe('语料库 38 篇真原文回归与仓库自检门禁', () => {
+  it('corpus/ 38 篇博客原文按体裁回归：37/38 零红牌（含合著技术报告与 short-14/15），唯一例外为 stop-rewriting 未加 > 的 CoreSwap AI 宣传文案引用', () => {
     const corpusDir = path.join(ROOT, 'corpus');
     const files = fs
       .readdirSync(corpusDir)
       .filter((f) => f.endsWith('.md') && f !== 'INDEX.md' && f !== '_github_voice.md')
       .sort();
-    assert.equal(files.length, 36);
+    assert.equal(files.length, 38);
 
     const failures = [];
     for (const f of files) {
@@ -288,7 +288,7 @@ describe('语料库 36 篇真原文回归与仓库自检门禁', () => {
       'L49:ban-emoji:🚀',
     ]);
 
-    // 验证那 3 行加上 Markdown 引用符 > 后，即达 36/36 全绿
+    // 验证那 3 行加上 Markdown 引用符 > 后，即达 38/38 全绿
     const stopPath = path.join(corpusDir, 'stop-rewriting-minecraft-stuff-with-llm.md');
     const quotedStop = fs
       .readFileSync(stopPath, 'utf8')
@@ -305,12 +305,12 @@ describe('语料库 36 篇真原文回归与仓库自检门禁', () => {
     assert.ok(Buffer.byteLength(txt, 'utf8') <= 5000, `SKILL.md too large: ${Buffer.byteLength(txt, 'utf8')}B`);
   });
 
-  it('corpus/ 包含 INDEX.md 与全部 36 篇真原文 + GitHub 亲笔语料', () => {
+  it('corpus/ 包含 INDEX.md 与全部 38 篇真原文 + GitHub 亲笔语料', () => {
     const corpusDir = path.join(ROOT, 'corpus');
     assert.ok(fs.existsSync(path.join(corpusDir, 'INDEX.md')));
     assert.ok(fs.existsSync(path.join(corpusDir, '_github_voice.md')));
     const mds = fs.readdirSync(corpusDir).filter((f) => f.endsWith('.md'));
-    assert.ok(mds.length >= 38, `Expected >= 38 corpus files, got ${mds.length}`);
+    assert.ok(mds.length >= 40, `Expected >= 40 corpus files, got ${mds.length}`);
   });
 
   it('全仓主文档（SKILL.md / README.md / references/modes.md / references/memes-and-links.md / corpus/INDEX.md）过 --mode doc 0 errors', () => {

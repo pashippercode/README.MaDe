@@ -1,24 +1,25 @@
 # 语料切片 03：GitHub 原生发声、README、Release Notes 与评论区交叉印证库
 
-> **采集范围**：`github.com/cubk1` 个人主页、全部公开仓库 README/Release Notes/中文 Commit Messages、博客挂载 Giscus 讨论区（`cubk1/cubk1/discussions` 全部 66 帖扫描）、跨仓公开 Issues/PRs 发言，以及关联组织 `StylesFoundation`、`OpenYSM`、`Fl0wowP4rty`、`DionaMC` 经提交历史核验的公开文档与发言。
+> **采集范围**：`github.com/cubk1` 个人主页、全部公开仓库 README/Release Notes/中文 Commit Messages、博客挂载 Giscus 讨论区（`cubk1/cubk1/discussions` 全部 **72 帖**分页全量扫描，含 `#34` 截断页补抓）、跨仓公开 Issues/PRs 发言，以及关联组织 `StylesFoundation`、`OpenYSM`、`Fl0wowP4rty`、`DionaMC`、**`bi-software`**（`b-launcher`/`b-music` 已迁入，新增 `b-music-ios`）经提交历史核验的公开文档与发言（同步截止至 **`2026-12-21`**）。
 > **采集方式**：GitHub 公开 REST API + `raw.githubusercontent.com` + 公开 Discussions HTML 实采（零反爬/登录墙绕过），**100% 保留原始字句、标点、错别字与 Markdown 梗超链接，严禁改写或二手转述**。
 > **下游统计防污染规则（极其重要）**：本文件严格区分 **Tier-1（100% 实名 `cubk1` 账号亲笔）** 与 **Tier-2（`OpenYSM` 组织共用马甲 `NoSteveModel` / 多人协作对照）**，且已将所有评论中引用他人的 `>` 块彻底剥离。`@cubk-dim-1/2/3` 做词频/句长/标点量化统计时**仅计入 Tier-1 亲笔正文**。
 
 ## 〇、采集总览与作者归属核验表
 
-- **Tier-1（100% 确认 `cubk1` 亲笔）实采规模**：
-  - GitHub 个人简介（Bio）+ **16 篇**实锤亲笔 README/文档（纯汉字 **782** 字）
-  - Release Notes **8 版**（`b-launcher` 全 7 版 + `laomushi-tts` 1 版）+ 亲笔中文 Commit Messages 采样（5 仓库）
-  - 博客 Giscus 评论区（`cubk1/cubk1/discussions`）：扫描全站 **66 篇**讨论，命中 **`cubk1` 亲自回复 18 篇 / 39 条**（纯非引用汉字 **1134** 字）
+- **Tier-1（100% 确认 `cubk1` 亲笔）实采规模（2026-12-21 增量同步后）**：
+  - GitHub 个人简介（Bio）+ **17 篇**实锤亲笔 README/文档 + `b-music-ios` 新增 iOS 段（原 782 + 新增 146 = 纯汉字 **928** 字）
+  - Release Notes **9 版**（`b-launcher` 全 7 版 + `laomushi-tts` 1 版 + `il2cpp-parser` `1` 版；注 `bi-software/b-launcher` `0.8.0` 为 `github-actions[bot]` 发布已排除）+ 亲笔中文 Commit Messages 采样（含 `bi-software` 与 `il2cpp-parser` 补充）
+  - 博客 Giscus 评论区（`cubk1/cubk1/discussions`）：扫描全站 **72 篇**讨论（含 `#34` >100 replies 截断页补抓），总命中 **`cubk1` 亲自回复 90 条** = 原 39 条 + **2026-12-15 后新回复 9 条（204 字）** + **历史嵌套/截断页补漏 38 条（2146 字）** + 纯系统测试贴 4 条（单列不入词频）；实质纯非引用汉字合计 **3484** 字（`#58` `20261649` 文内自引博客段落已剔除）
   - 跨仓库实名发帖 Issue **5 篇**（含 `Minecraft-Forbric-mod-loader#59` 长篇测评原帖 **2061** 汉字）
-  - 跨仓库实名 Issue/PR 评论 **46 条**（其中维护者直球回复 20 条 + Forbric 实战对线 26 条；纯非引用汉字 **1389** 字）
-  - **Tier-1 合计纯非引用中文原文字数**：**5408** 汉字（含中英混排原始字符数远高于此）
+  - 跨仓库实名 Issue/PR 评论 **54 条**（原维护者回复 20 + Forbric 实战对线 26 + 新增 `SodiumMC/Minecraft-Puzzle#9` 6 条 [213 字] + `anthropics/rattle#132` Review 1 条 [`td`] + `bi-software/b-music#27` 1 条 [`lgtc`]，不含 7 条 `@claude review` 触发指令；纯非引用汉字合计 **1602** 字）
+  - **Tier-1 合计纯非引用中文原文字数**：**8117** 汉字（原 5408 + 本次实质增量 **2709** 字，其中 **2026-12-15 后纯新增 563 汉字**）
 - **Tier-2（`OpenYSM` 组织共用马甲 `NoSteveModel` 对照仓）**：收录 4 篇核心文档（含 `OpenYSM/OpenYSM` 告别宣言、`YSMParser` 中文 README、`YSM-Report/REPORT.md` 关键段落）+ 8 条 `NoSteveModel` 代表性中文回复。
 - **已通过 Commit 历史核验并排除的非 `cubk1` 组织文档（防下游误采污染）**：
   - `DionaMC/PluginHooker`（30 commits 全部为 `Loyisa`(28) 与 `1zun4`(2)，非 `cubk1` 撰写）
   - `DionaMC/intelligent-guys-list`（唯一 commit 作者为 `JogasakiNoa`，非 `cubk1` 撰写）
   - `Fl0wowP4rty/OpenHanabi3.1`（README 署名 `author. BlackFaithfully`）
-  - `cubk1/b-launcher` 最近 50 条 commits 中 46 条为联合作者 `Loyisa` 提交，故仅取 `cubk1` 本人发布的 Releases 与 `user.login == cubk1` 的 Issue/PR 回复及 README 主段。
+  - `cubk1/b-launcher`（已迁至 `bi-software/b-launcher`）最近 50 条 commits 中 46 条为联合作者 `Loyisa` 提交，故仅取 `cubk1` 本人发布的 Releases 与 `user.login == cubk1` 的 Issue/PR 回复及 README 主段；`0.8.0` Release Note（`github-actions[bot]`）严禁计入 Tier-1。
+  - `SodiumMC/Minecraft-Puzzle#9` 主楼（`@Autotto`）及 `@Resgew` 等他人仿写贴、`bi-software/b-music` 7 条 `@claude review` 纯触发指令均已排除出 Tier-1。
 
 ### 实采条目总索引
 
@@ -41,12 +42,19 @@
 | R14 | StylesFoundation/Novoline-unlicensed | https://github.com/StylesFoundation/Novoline-unlicensed/blob/main/README.md | 2026-11-05 | 组织逆向 README（2/2 cubk1） | 156 / 0 | Tier-1 |
 | R15 | Fl0wowP4rty/phantom-shield-http-wrapper | https://github.com/Fl0wowP4rty/phantom-shield-http-wrapper/blob/master/README.md | 2024-05-31 | 组织工具 README（4/4 cubk） | 537 / 61 | Tier-1 |
 | R16 | DionaMC/Intave12 | https://github.com/DionaMC/Intave12/blob/main/README.md | 2026-01-31 | 组织逆向 README（3/3 cubk1） | 73 / 0 | Tier-1 |
-| REL | `b-launcher` (7版) + `laomushi-tts` (1版) Releases | https://github.com/cubk1/b-launcher/releases | 2026-10~11 | Release Notes | 54 / 15 | Tier-1 |
-| D01~D18 | `cubk1/cubk1/discussions`（博客全站 Giscus 回复，18 帖 / 39 条） | https://github.com/cubk1/cubk1/discussions | 2026-07~12 | 博客读者互动/答疑/闲聊 | 1741 / 1134 | Tier-1 |
+| R17 | cubk1/il2cpp-parser | https://github.com/cubk1/il2cpp-parser/blob/main/README.md | 2026-12-15 | 逆向小工具 README（4/4 cubk1） | 246 / 106 | Tier-1 |
+| R04-delta | bi-software/b-music-ios (`For iOS / iPadOS`) | https://github.com/bi-software/b-music-ios/blob/master/README.md | 2026-12-19 | 迁移组织 README 新增节 | 224 / 40 | Tier-1 |
+| REL | `b-launcher` (7版) + `laomushi-tts` (1版) + `il2cpp-parser` (1版) Releases | https://github.com/cubk1/b-launcher/releases | 2026-10~12 | Release Notes | 67 / 15 | Tier-1 |
+| D01~D18 | `cubk1/cubk1/discussions`（博客全站 Giscus 回复，原采 18 帖 / 39 条） | https://github.com/cubk1/cubk1/discussions | 2026-07~12 | 博客读者互动/答疑/闲聊 | 1741 / 1134 | Tier-1 |
+| D-NEW | `cubk1/cubk1/discussions`（2026-12-15 后新增 9 条） | https://github.com/cubk1/cubk1/discussions | 2026-12-16~21 | 博客读者互动/对线 | — / 204 | Tier-1 |
+| D-BF | `cubk1/cubk1/discussions`（历史深层嵌套/`#34` 截断页补漏 38 条） | https://github.com/cubk1/cubk1/discussions | 2026-10~12 | 博客读者互动/硬核对线 | — / 2146 | Tier-1 |
 | I01 | `reqable-app#2197` [feature] 允许重写使用ws://或wss:// URL | https://github.com/reqable/reqable-app/issues/2197 | 2025-11-25 | Feature Request | 59 / 37 | Tier-1 |
 | I02 | `opai-client/blue-archive-halo#2` 此代码已经被另一个搞笑客户端抄袭 | https://github.com/opai-client/blue-archive-halo/issues/2 | 2025-01-29 | 挂抄袭吐槽 Issue | 234 / 5 | Tier-1 |
 | I03 | `Grim#1745` & `Grim#1508` 误报反馈（英文技术报告对照） | https://github.com/GrimAnticheat/Grim/issues/1745 | 2024-05~09 | 英文 Bug Report | 747 / 0 | Tier-1 |
 | M01~M20 | 自有仓库维护者 Issue/PR 回复（`b-launcher` 10 / `qoder2api` 7 / 其余 3） | https://github.com/cubk1/b-launcher/issues | 2024-12~2026-11 | 开源维护者直球回复 | 635 / 406 | Tier-1 |
+| P-NEW-1~6 | `SodiumMC/Minecraft-Puzzle#9` 锐评三合一加载器（6 条连发） | https://github.com/SodiumMC/Minecraft-Puzzle/issues/9 | 2026-12-19~20 | 跨仓硬核吐槽对线 | — / 213 | Tier-1 |
+| R-NEW-1 | `anthropics/rattle#132` Approved PR Review（`td`） | https://github.com/anthropics/rattle/pull/132#pullrequestreview-6426921597 | 2026-12-19 | 极短 Review 玩梗 | 2 / 0 | Tier-1 |
+| BM-NEW-1 | `bi-software/b-music#27` 维护者短词回复（`lgtc`） | https://github.com/bi-software/b-music/pull/27#issuecomment-7861348866 | 2026-12-19 | 极短维护者回复 | 4 / 0 | Tier-1 |
 | F00 | `Minecraft-Forbric-mod-loader#59` 《测评和反馈》主楼全文 | https://github.com/Ray-T-r/Minecraft-Forbric-mod-loader/issues/59 | 2026-10-04 | 硬核技术锐评长文（Issue 版） | 5983 / 2061 | Tier-1 |
 | F01~F26 | Forbric 评论区全量对线与跟进（`Ray-T-r#59` 25 条 + `Wgpy66#38` 1 条） | https://github.com/Ray-T-r/Minecraft-Forbric-mod-loader/issues/59 | 2026-10-04~15 | 高能技术对线/吐槽/反杀 | 1905 / 983 | Tier-1 |
 | O01 | `OpenYSM/.github` 组织主页公告 | https://github.com/OpenYSM/.github/blob/main/profile/README.md | 2026-05-06 | 组织公告 | 291 / 55 | Tier-2 |
@@ -60,7 +68,7 @@
 
 ### P00. GitHub 账号信息与 Bio
 - URL: https://github.com/cubk1
-- 账号创建时间：`2020-12-17` | 地点：`Beijing, PRC` | 博客：`https://cubk.cn` | 公开仓库数：21 | Followers：444
+- 账号创建时间：`2020-12-17` | 地点：`Beijing, PRC` | 博客：`https://cubk.cn` | 公开仓库数：20（原 21，`b-launcher`/`b-music` 迁入 `bi-software`，新增 `il2cpp-parser`） | Followers：507（2026-12-21；原 444）
 - **Bio 原文**（恶搞 Drake *God's Plan* 歌词，自嘲 Vibe Coding）：
 ```text
 She thinks I'm a real SWE I tell her only partly, I only code with Claude and with Cursor I'm sorry
@@ -436,6 +444,28 @@ Keep coping balli & gast
 Source code of Intave 12.5.5 used on the mc.loyisa.cn server
 ````
 
+### R17. `cubk1/il2cpp-parser` README（全新公开仓库，4/4 commits `cubk1`）
+- URL: https://github.com/cubk1/il2cpp-parser/blob/main/README.md | 创建/更新: `2026-12-15` | 体裁: 逆向小工具 README | 原始字符: 246 / 纯汉字: 106
+````markdown
+# Il2cppParser
+
+还原 Windows x64 il2cpp 游戏到 Mono Assembly-CSharp.dll
+
+这是一个完全使用 LLM 编写的工具是我为了 Unity Ready 一些单机游戏做的，只在 metadata v31（Unity 2022.3）上测试过，其他版本不保证支持。代码相当狗屎不要看了，如果需要就拿去，不一定很好用主要是可以避免一些需要的人重复造轮子。
+
+## 使用方法
+
+构建之后将目标游戏的 GameAssembly.dll 拖拽上去即可。
+````
+
+### R04-delta. `bi-software/b-music-ios` README 新增段（commit `cubk1`, `2026-12-19`）
+- URL: https://github.com/bi-software/b-music-ios/blob/master/README.md | `2026-12-19T08:59:10Z` | 纯汉字: 40
+````markdown
+### For iOS / iPadOS
+
+需要 Xcode 16 与 CMake 3.25+。打开 `ios/BMusic.xcodeproj` 直接运行即可，C++ 内核由 `BMusicKit` 目标自动用 CMake 构建。安装到真机时，新建 `ios/Support/Signing.local.xcconfig`，写一行 `DEVELOPMENT_TEAM = 你的 Team ID`，并换成自己的 Bundle Identifier。
+````
+
 ---
 ## 二、[Tier-1] Release Notes 全量记录与亲笔中文 Commit Messages 采样
 
@@ -459,15 +489,28 @@ Source code of Intave 12.5.5 used on the mc.loyisa.cn server
 - **`StylesFoundation/Moon`**：`2026-10-31` 移除垃圾
 - **`Fl0wowP4rty/phantom-shield-http-wrapper`**：`2024-05-31` 添加proxy / `2024-05-31` 添加可选的url参数
 
----
-## 三、[Tier-1] 博客 Giscus 评论区（`cubk1/cubk1/discussions`）全部 18 帖 / 39 条亲笔回复原文
+### REL-3. `cubk1/il2cpp-parser` Release `1`
+- URL: https://github.com/cubk1/il2cpp-parser/releases/tag/1 | `2026-12-15T23:19:48Z` | author=`cubk1`
+```text
+First Release
+```
 
-> 说明：`cubk.cn` 全站评论系统托管在 `github.com/cubk1/cubk1/discussions`（Giscus）。以下为扫描全站全部 66 个讨论后，**100% 筛选 `author == cubk1` 且已剔除他人引用块**的完整实录。每条均附前楼读者提问摘要以便理解语境，**下方引用正文均为 `cubk1` 一字不改原文**。
+### REL-4. 2026-12-14 起 `cubk1` 亲笔中文/短 Commit Messages 补充
+- **`cubk1/il2cpp-parser`**：`2026-12-15` Update README.md / `2026-12-15` Update README.md / `2026-12-15` Add MIT license / `2026-12-15` Initial commit
+- **`bi-software/b-music`**：`2026-12-21` 杂项修复 / `2026-12-21` Merge pull request #29 from Resgew/feat/localindex / `2026-12-21` 修复一些bug / `2026-12-21` Merge pull request #40 from Resgew/master / `2026-12-21` 修复合并 #38 #39 后的问题 / `2026-12-21` Merge pull request #38 from snowf14k3/master / `2026-12-21` Merge pull request #39 from xiaolin1337/codex/window-drag-animation / `2026-12-20` Merge pull request #37 from xiaolin1337/codex/play-queue-reorder / `2026-12-20` 更多炫酷效果。 / `2026-12-20` 全新流体渲染兼容视频导出
+- **`bi-software/b-music-ios`**：`2026-12-19` 移除 CI / `2026-12-19` 新增 iOS / iPadOS 版本
+- **`bi-software/b-launcher`**：`2026-12-19` ci: make Claude reply in Chinese [skip ci] / `2026-12-19` ci: allow Claude review on fork PRs, disable pushes [skip ci] / `2026-12-19` ci: add Claude Code GitHub Actions workflow
+- **`OpenYSM/YSMParser`**：`2026-12-14` YSMWriter (v1-v3)
+
+---
+## 三、[Tier-1] 博客 Giscus 评论区（`cubk1/cubk1/discussions`）亲笔回复全量（72 帖 / 90 条命中，含 2026-12-21 增量与补漏）
+
+> 说明：`cubk.cn` 全站评论系统托管在 `github.com/cubk1/cubk1/discussions`（Giscus）。原基线（`D01`–`D18`）采自 66 帖 / 39 条；2026-12-21 扩扫至 **72 帖**并补抓深层嵌套与 `#34` >100 replies 截断页后，共命中 `cubk1` **90 条**（含新增 `D-NEW` 9 条、补漏 `D-BF` 38 条及纯系统测试 4 条）。均已 **100% 核验 `author.login == "cubk1"` 且剔除他人引用块**，**下方正文均为 `cubk1` 一字不改原文**。
 
 ### D01. Discussion #3 — `/articles/hello-world`（命中 1 条 / 全帖 4 楼）
 - URL: https://github.com/cubk1/cubk1/discussions/3
 
-- **[2026-07-04T13:42:16]** *(读者前楼背景：逼！？)*
+- **[2026-07-04T13:42:16]** *(前楼勘误：实测 `author.login == "cubk1"`，系本人测试评论区自发前楼 `discussioncomment-17531866`：逼！？)*
 ```text
 111
 ```
@@ -710,8 +753,271 @@ https://roopekj.github.io/blog/2025/02/16/fortran-out-here-impressing.html
 不被超链接裹挟是更高级的自由
 ```
 
+### 3.2 2026-12-15 后全新回复（`D-NEW`，9 条 / 纯汉字 204 字）
+
+### D-NEW | Disc #71 — `/articles/short-14` [2026-12-16T19:58:04]
+- URL: https://github.com/cubk1/cubk1/discussions/71#discussioncomment-20463128 | 类型: reply | 前楼 `@HarrytheCake`: *(你好可愛)* | 纯汉字: 4
+```text
+别这么说
+```
+### D-NEW | Disc #69 — `/articles/attention-to-health-of-llm` [2026-12-16T21:43:28]
+- URL: https://github.com/cubk1/cubk1/discussions/69#discussioncomment-20465531 | 类型: reply | 前楼 `@Abzxc114514`: *(建议cubk出一篇：不要他妈的使用6.3astra来识别笔迹，去除马赛克了)* | 纯汉字: 30
+```text
+这也不是特别 meaningless，我觉得挺好玩的毕竟是发视频娱乐，不是做出一些屎炒作
+```
+### D-NEW | Disc #14 — `/articles/why-minecraft-eula-is-bullshit` [2026-12-19T02:06:11]
+- URL: https://github.com/cubk1/cubk1/discussions/14#discussioncomment-20532442 | 类型: reply | 前楼 `@heipiao233`: *(那你的B游戏发布里面的游戏，也一定都是正版对吧)* | 纯汉字: 7
+```text
+老佛爷付过钱了
+```
+### D-NEW | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm` [2026-12-19T22:21:11]
+- URL: https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20553760 | 类型: reply | 前楼 `@letmuts`: *(根楼/无)* | 纯汉字: 31
+```text
+如果你乐意看一眼 https://github.com/unknowbug/CoreSwap 的你最爱的rust代码都写了什么都不至于这么着急给CoreSlop站台。
+```
+### D-NEW | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm` [2026-12-19T22:29:21]
+- URL: https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20553891 | 类型: reply | 前楼 `@letmuts`: *(根楼/无)* | 纯汉字: 51
+```text
+那你还这么着急跳出来站台，我有偏见的是“相信换个语言可以带来什么质的飞跃”这个事情，至于你用什么语言，我都有偏见。
+```
+### D-NEW | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm` [2026-12-19T22:59:28]
+- URL: https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20554379 | 类型: reply | 前楼 `@letmuts`: *(根楼/无)* | 纯汉字: 24
+```text
+我对我被莫名其妙报道到哔哩哔哩之前的热度挺满意的。
+```
+### D-NEW | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm` [2026-12-19T23:00:59]
+- URL: https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20554412 | 类型: reply | 前楼 `@letmuts`: *(根楼/无)* | 纯汉字: 43
+```text
+我提及rust的文章高达两篇，如果你非常在意可以去看看我骂Java项目的文章，心理平衡一下，如果你不在意就滚
+```
+### D-NEW | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm` [2026-12-19T23:37:55]
+- URL: https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20554969 | 类型: reply | 前楼 `@letmuts`: *(根楼/无)* | 纯汉字: 9
+```text
+<img width="460" height="307" alt="c6b670a3cf7fe39f17e7653086dfe6b2" src="https://github.com/user-attachments/assets/5209b8af-7e9f-4558-9eb3-92e09d32a0e5" />
+
+那看起来钓的很成功。
+```
+### D-NEW | Disc #76 — `/articles/short-15` [2026-12-21T05:27:13]
+- URL: https://github.com/cubk1/cubk1/discussions/76#discussioncomment-20585883 | 类型: reply | 前楼 `@493505110`: *(😱)* | 纯汉字: 5
+```text
+小周，想你了
+```
+
+### 3.3 历史深层嵌套 / `#34` 截断页补漏回复（`D-BF`，38 条 / 纯汉字 2146 字）
+
+> **说明**：以下条目发布于 `2026-10-22 ~ 2026-12-10`，因原采集脚本未完整翻页 `replies`（特别是 `#34` 单楼 115 条回复被 GitHub GraphQL 100 条截断）而漏采。本次已全量分页补齐并核验 `author.login === "cubk1"`，剥离开头他人 `>` 引用块。注意标注为「含自引」的 `#58` `20261649` 文中夹有 `cubk1` 引用自己博客原文的 `>` 段，量化统计时已剔除该段。
+
+### D-BF | Disc #10 — `/articles/design-philosophy-through-openclaw`（补漏 1 条）
+- **`[2026-10-22T11:10:53]`** https://github.com/cubk1/cubk1/discussions/10#discussioncomment-19121465 | 前楼 `@none` | 纯汉字: 25
+```text
+我对vibe coding没有意见，他好用就行了，事实是有一些东西就是不好用。
+```
+
+### D-BF | Disc #13 — `/articles/ideology-of-pcl`（补漏 1 条）
+- **`[2026-10-26T12:43:42]`** https://github.com/cubk1/cubk1/discussions/13#discussioncomment-19195578 | 前楼 `@AstAlichAceld` | 纯汉字: 15
+```text
+那《我的奋斗》怎么不叫《洗头佬的奋斗》。
+```
+
+### D-BF | Disc #14 — `/articles/why-minecraft-eula-is-bullshit`（补漏 1 条）
+- **`[2026-10-26T03:43:38]`** https://github.com/cubk1/cubk1/discussions/14#discussioncomment-19187881 | 前楼 `@kongg233` | 纯汉字: 11
+```text
+盗版是工作，骂盗版是生活
+```
+
+### D-BF | Disc #32 — `/articles/evaluate-nexa-cl`（补漏 1 条）
+- **`[2026-11-27T08:20:24]`** https://github.com/cubk1/cubk1/discussions/32#discussioncomment-19945041 | 前楼 `@Msy-ylzcy` | 纯汉字: 16
+```text
+那当然了。只能说明我的审美非常超前
+```
+
+### D-BF | Disc #34 — `/articles/stop-rewriting-minecraft-stuff-with-llm`（补漏 20 条）
+- **`[2026-12-03T05:18:05]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099584 | 前楼 `@runqing1` | 纯汉字: 208
+```text
+你的大脑可能不太工作，本文是就事论事的。Native语言的性能确实超过**JIT之前的Java**，但是就事论事 Horizon 就是一个事实上的垃圾，他的游戏内性能打不过 Sodium，唯一打得过原版的是他的加载速度因为Mojang比较脑残加载过程写的很脑残导致需要加载5秒甚至4.5秒才能进入游戏，有且仅有这一点了。
+
+为什么明月庄主的对比视频中性能更好因为他他妈的不会控制变量法在对比时候使用的Java版是原版，并且图形API使用的是OpenGL而不是Vulkan而Horizon是Vulkan，你大可去亲自对比一下Vulkan+Sodium能不能在你的电脑上打过Horizon。
+
+至于你说国外谁用Java，我相信[National Security Agency](https://github.com/nationalsecurityagency)是一个来自中国的团队吧。
+```
+- **`[2026-12-03T05:23:53]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099690 | 前楼 `@runqing1` | 纯汉字: 38
+```text
+少量的模组都是Rust写的，之前整个生态里的Java模组都不要了，这“依然”在哪了。。。一帮大脑生锈的傻子
+```
+- **`[2026-12-03T05:25:58]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099734 | 前楼 `@runqing1` | 纯汉字: 9 | *(含 <img> 原图)*
+```text
+你有给Ferris喂食的工作吗。。
+
+<img width="900" height="534" alt="3ca8e3649201d1cfc0975d8a9ea3d348" src="https://github.com/user-attachments/assets/54523bca-a0ec-45b6-bcc6-c33361de9a9b" />
+```
+- **`[2026-12-03T05:30:26]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099804 | 前楼 `@runqing1` | 纯汉字: 37
+```text
+是的，我在我使用Intel Core i9-14900KF和NVIDIA GeForce RTX 5080计算机测试了这款客户端的性能之后发现这款客户端性能并打不过Sodium。
+```
+- **`[2026-12-03T05:35:44]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099917 | 前楼 `@wuxlanawq` | 纯汉字: 17 | *(含 <img> 原图)*
+```text
+我取得了比明月庄主更好的控制变量法
+
+<img width="467" height="101" alt="image" src="https://github.com/user-attachments/assets/6d90cc6e-6ad0-4f07-975a-3c1d50085cd3" />
+```
+- **`[2026-12-03T05:40:18]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20099994 | 前楼 `@runqing1` | 纯汉字: 32
+```text
+你的父亲 Rust 和 C 这种 AOT 编译语言在没有 PGO 时做梦都拿不到 JIT 随便就能拿到的热点信息。。。
+```
+- **`[2026-12-03T05:45:45]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100116 | 前楼 `@runqing1` | 纯汉字: 22 | *(含 <img> 原图)*
+```text
+马云连夜穿越大洋去美国拿枪逼着洋人的NSA写Java而不是Rust
+
+<img width="1672" height="941" alt="485e81382de0309cb04f0c87a015b9e8" src="https://github.com/user-attachments/assets/03c397b5-3ee5-46c2-b341-62364f5d1318" />
+```
+- **`[2026-12-03T06:05:03]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100520 | 前楼 `@runqing1` | 纯汉字: 42
+```text
+随便测了两个最基础的场景。
+
+【为什么Horizon是垃圾】 https://www.youtube.com/watch?v=8E_6hNbzIIE
+
+【为什么Horizon是垃圾】 https://www.bilibili.com/video/BV16tkkzGEhP
+
+如果您需要更多场景测试，请随时联系笔者。
+```
+- **`[2026-12-03T06:10:22]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100640 | 前楼 `@runqing1` | 纯汉字: 12
+```text
+【为什么Horizon是垃圾】 https://www.youtube.com/watch?v=8E_6hNbzIIE
+
+【为什么Horizon是垃圾】 https://www.bilibili.com/video/BV16tkkzGEhP
+```
+- **`[2026-12-03T06:12:15]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100681 | 前楼 `@runqing1` | 纯汉字: 0 | *(含 <img> 原图)*
+```text
+<img width="320" height="247" alt="c260b878e9924bc5ccdb83b185a7b812" src="https://github.com/user-attachments/assets/adc961b0-b300-4453-a88c-957ca1861de3" />
+```
+- **`[2026-12-03T06:25:18]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100865 | 前楼 `@MiRinChan` | 纯汉字: 23
+```text
+是的，只有你的第一条反击说了Rust的优势，后面都在扯犊子
+```
+- **`[2026-12-03T06:26:11]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100878 | 前楼 `@MiRinChan` | 纯汉字: 18
+```text
+我没在跟你讲道理吗。。。我不是其中一个人吗。
+```
+- **`[2026-12-03T06:30:41]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100951 | 前楼 `@MiRinChan` | 纯汉字: 5
+```text
+Mixin在哪发财呢
+```
+- **`[2026-12-03T06:33:37]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20100986 | 前楼 `@MiRinChan` | 纯汉字: 42
+```text
+他这个模组和Java的模组是一种模组吗，他这个模组是基于他自己自立门户的API然后用Rust移植的，生态不要了？
+```
+- **`[2026-12-03T06:39:53]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20101071 | 前楼 `@MiRinChan` | 纯汉字: 114
+```text
+你是不是没有理解这是一个工程上的难题，世界上80%的模组都通过Mixin来注入字节码，也就是你最讨厌的虚拟机特有的特性，Horizon 经由 AOT 编译函数早就被内联得亲妈都不认识连类继承树都不复存已经变成机器码了，你怎么注入？改成asmjit要求所有模组作者按照asmjit样式重写吗那兼容了个毛线了。。。
+```
+- **`[2026-12-03T06:44:46]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20101155 | 前楼 `@MiRinChan` | 纯汉字: 97
+```text
+1. 他是个屁的Java模组，那些模组都是**仿照原始Java模组使用数据驱动的模式按照他们自立门户的API移植的**，和原版Java模组不共享任何代码，完全不存在任何Java。
+2. 他的性能能超过Java版的地方仅限加载过程，游戏内性能仍然低于Java版，您大可观赏一下我的视频。
+```
+- **`[2026-12-03T06:47:09]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20101245 | 前楼 `@MiRinChan` | 纯汉字: 24
+```text
+你也是精神病，他运行的一小部分Mod也不是原始的Mod，是移植的Mod
+```
+- **`[2026-12-03T06:51:13]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20101342 | 前楼 `@MiRinChan` | 纯汉字: 34
+```text
+然后我从来没说过这个项目的文件结构有问题，不知道你是怎么解读的我的意思。
+```
+- **`[2026-12-03T11:00:51]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20106195 | 前楼 `@Jel1ySpot` | 纯汉字: 19
+```text
+哪来的一堆只有高达一个一直在吹捧 rust 的傻子
+```
+- **`[2026-12-09T00:42:29]`** https://github.com/cubk1/cubk1/discussions/34#discussioncomment-20247223 | 前楼 `@Melationin` | 纯汉字: 55
+```text
+Horizon 服务端已经肉眼可见的垃圾了，我没有兴趣的拜读完全由无损音频5.5写的代码。。就连经典的一万个tnt爆炸这种例子Horizon服务端都比Paper什么的慢。
+```
+
+### D-BF | Disc #38 — `/articles/b-games-release`（补漏 1 条）
+- **`[2026-12-01T12:31:36]`** https://github.com/cubk1/cubk1/discussions/38#discussioncomment-20052919 | 前楼 `@wuxlanawq` | 纯汉字: 16
+```text
+那必须的，现在我也是共产主义战士了。
+```
+
+### D-BF | Disc #58 — `/articles/stop-rewriting-minecraft-stuff-with-llm`（补漏 13 条）
+- **`[2026-12-09T12:41:28]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20261097 | 前楼 `@tuxzz` | 纯汉字: 211
+```text
+注意力惊人，我不知道我什么时候说了LLVM IR。
+
+然后正如我原文写的一样我认为通过benchmark来决定一个语言的好或坏是没有意义的，你说我对C和Fortran的性能差异问题我退一步海阔天空，我修订了文章然后挂上了这个链接以表我是如何认为这一点的不知道你在上纲上线什么。
+
+我整个文章都没有在吹特定某个语言的意思，我拿这个东西举例，想表达的核心观点就是代码快或慢完全取决于作者水平，然后这一段也完全不是文章的中心思想，是我拿来铺垫尬吹 AI Slop 项目的，这个举例可能不恰当，如果你有很大意见我可以换一个举例。
+```
+- **`[2026-12-09T13:04:41]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20261649 | 前楼 `@tuxzz` | 纯汉字: 191 | *(文内含自引 > 段，统计已剔除)*
+```text
+我这个文章最开始就在强调这一点，我最开始说的就是
+
+> 所以我想表达的就是编程语言其实只是决定了能力上限，你使用纯 Java 在 JVM 里没有 Native 方法一辈子也操不出来一个原生 Windows 窗口（除非你有什么内存溢出执行内存里的 shellcode 的 PoC），实际上很多情况下在 JIT 发力之后纯 Java 和 Native 速度并没有很大的差别。相信换个语言可以带来什么质的飞跃纯粹是封建迷信只能说。
+
+我不想跟你争吵编译器优化这个问题，我不是专家，然后那个文章里说LLVM IR跟我有什么关系，我引用的观点是那个文章最开始说的Fortran和C因为少储存了一些字符不等价，我为什么要比较C和Fortran我拿来类比用Rust拉踩Java啊，Rust是native语言，Java是虚拟机语言，在某些Rust脑残粉的认知里native语言就是一定比虚拟机语言快，因为他们可能甚至完全不理解JIT，然后我就拿两个排行榜上有差异的Native语言举例，这就是我的思路，你是怎么得出来我改口的结论的？
+```
+- **`[2026-12-09T13:10:19]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20261776 | 前楼 `@tuxzz` | 纯汉字: 165
+```text
+我为什么要退一步海阔天空因为你跟我争吵的也不是我文章主要想表达的东西啊，我文章自始至终不想尬吹C语言，我文章表达的中心思想我给你总结一下就是“编程语言其实只是决定了能力（指与系统或某个设备交互的能力，例如Java的Native方法或与开发板通讯的场景）上限，换一个语言重写并不能带来数量级的提升，现在的两个Rust重写项目是没有意义的”，然后你一直盯着C和Fortran和精品大果的事情不放干什么？
+```
+- **`[2026-12-09T13:37:21]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262337 | 前楼 `@tuxzz` | 纯汉字: 172
+```text
+在Minecraft这个场景下JIT就是比纯native快，因为这个场景JIT相当于替代了PGO，如果你使用Graal Native Image编译了之后会发现帧数没有HotSpot高，单说mc这个场景JIT就是更有优势，然后Horizon也打不过社区优化mc的项目Sodium，我怎么不能笑话一下ai slop，我当然读过mc原版代码所以我才认为那些 Horizon 脑残粉的赢点是放屁，首先就是加载速度，这就是因为mc原版代码写的屎，笔者在进行一些随机的优化之后26.3启动速度达到了1-2秒，还有语言切换这些东西都有明显的性能问题这完全是Mojang拉的屎导致的。
+```
+- **`[2026-12-09T13:38:53]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262363 | 前楼 `@tuxzz` | 纯汉字: 65
+```text
+然后如果你很在意C和Fortran这件事的话你可以建议一个其他的“代码性能其实由架构和代码质量决定”的例子，然后我修订上去，这样我们的对话可以有建设性一点。
+```
+- **`[2026-12-09T13:44:34]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262451 | 前楼 `@tuxzz` | 纯汉字: 52 | *(含 <img> 原图)*
+```text
+<img width="895" height="632" alt="image" src="https://github.com/user-attachments/assets/0e9c91df-3ce5-42bc-a4e8-4bedbc5bc216" />
+然后我主要引用这个文章的目的是这个图片，这个文章其他部分如果是放屁那就是放屁吧，我承认我引用整个文章是错误的
+```
+- **`[2026-12-09T13:53:31]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262646 | 前楼 `@tuxzz` | 纯汉字: 111
+```text
+这篇文章只讨论重写Minecraft的东西这一个场景，如果你说其他场景我这个文章也不讨论，然后Horizon也没PGO，然后我也不是Mojang的员工大概以后也不可能是，那个优化是我写着玩的，正如你说的“随便一个合格大学生用jb都能写出比notch渲染效率高得多的版本”（当然这个效率应该是不局限于渲染）
+```
+- **`[2026-12-09T14:01:51]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262832 | 前楼 `@tuxzz` | 纯汉字: 21 | *(含 <img> 原图)*
+```text
+<img width="600" height="215" alt="image" src="https://github.com/user-attachments/assets/6a6be0b0-fdba-4129-ac34-f6747d60dcae" />
+<img width="715" height="143" alt="image" src="https://github.com/user-attachments/assets/06db0865-d657-499e-9305-4a0effddd2a1" />
+<img width="877" height="686" alt="image" src="https://github.com/user-attachments/assets/6080a4bf-d78e-4cdf-abdc-4ae2c4982374" />
+
+
+https://pez.github.io/languages-visualizations
+我不知道这是不是真的，如果您知道可以讲解一下。
+```
+- **`[2026-12-09T14:08:08]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20262955 | 前楼 `@tuxzz` | 纯汉字: 55
+```text
+然后这又怎么能叫黑红呢？只有少量人因为C和Fortran或者Rust的事情来跟我吵架，但是很多人只看我对AISlop的抨击拍手叫好，我认为这可不能叫黑红
+```
+- **`[2026-12-09T14:21:32]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20263302 | 前楼 `@tuxzz` | 纯汉字: 6
+```text
+感谢你的建议🤝
+```
+- **`[2026-12-10T00:09:57]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20275373 | 前楼 `@Fostar-Awoo` | 纯汉字: 33
+```text
+Sodium上哪重写了整个渲染逻辑，Horizon和JE语言都不是同一个又从哪沿用了JE的渲染，姑且蒙古
+```
+- **`[2026-12-10T00:16:56]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20275489 | 前楼 `@Fostar-Awoo` | 纯汉字: 67
+```text
+原版26.3的默认图形API是OGL，我拿来当baseline
+
+然后Sodium的replacement是指的replace了地形渲染和剔除逻辑，没有优化到实体渲染等等，不知道你是从哪得出来这是一个重写了整个MC的渲染逻辑的结论的
+```
+- **`[2026-12-10T00:23:08]`** https://github.com/cubk1/cubk1/discussions/58#discussioncomment-20275634 | 前楼 `@Fostar-Awoo` | 纯汉字: 66
+```text
+如果很在意大可给原版那一条折线忽略掉，我说的结论也是“Sodium > Horizon”，所以我在测试Sodium时候使用了Vulkan，原版那一条折线是供您参考26.3在开箱即用的情况下（即未设置图形API）的表现
+```
+
+### 3.4 附属核验：纯系统测试评论（不计入实质词频统计，4 条）
+
+- **Disc #3** `[2026-07-04T13:42:08]` https://github.com/cubk1/cubk1/discussions/3#discussioncomment-17531866: `逼！？`
+- **Disc #4** `[2026-07-04T21:25:22]` https://github.com/cubk1/cubk1/discussions/4#discussioncomment-17534609: `测试评论系统`
+- **Disc #24** `[2026-11-05T14:04:02]` https://github.com/cubk1/cubk1/discussions/24#discussioncomment-19419604: `测试批注系统`
+- **Disc #24** `[2026-11-05T14:05:27]` https://github.com/cubk1/cubk1/discussions/24#discussioncomment-19419633: `测试二`
+
 ---
-## 四、[Tier-1] 跨仓库实名发帖 Issue 与开源维护者直球回复（全量 20 条）
+## 四、[Tier-1] 跨仓库实名发帖 Issue 与开源维护者直球回复（原 20 条 + 2026-12-21 新增 8 条）
 
 ### 4.1 实名发帖 Issue（除 Forbric 长文外）
 
@@ -873,6 +1179,54 @@ IRCProtocol这个类的new String()调用加个编码试试，比如utf-8
 ```text
 你在主类的constructor里面写不就是了！？
 ```
+
+### 4.3 2026-12-15 后跨仓库实名新增发言（8 条实质 + 7 条机器人触发指令排除）
+
+#### 4.3.1 `SodiumMC/Minecraft-Puzzle#9` — `别他妈制作三合一狗屎炒作加载器了`（6 条连发）
+- **P-NEW-1** `[2026-12-19T10:42:57]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7865578002 — *回 @TR114514-QwQ「难绷」之后开炮* | 纯汉字: 42
+```text
+我比较想知道这些项目打算怎么处理各种Forge/NeoForge里的redirect调用到自己的Class和额外的event hook对Mixin造成的影响，笔者暂时蒙古
+```
+- **P-NEW-2** `[2026-12-19T10:52:17]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7865696140 — *接 @Resgew 吐槽 LexForge 后反串* | 纯汉字: 78
+```text
+你们怎么都唱衰这些项目，实现一个通用的模组加载器没有任何技术上的难点，唯一的技术难点就是modloader对mc的patch对Mixin的影响，好了各位动动发财的小手去解决这个问题吧，解决了就没有兼容问题了
+```
+- **P-NEW-3** `[2026-12-19T10:53:02]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7865705825 — *回 @Autotto 追问「cubk什么时候发布溜溜梅加载器。」（已剥离双层 > 引用）* | 纯汉字: 6
+```text
+我没解决成功
+```
+- **P-NEW-4** `[2026-12-19T10:53:32]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7865712292 — *续评上一条，接 @Resgew 调侃「绝密保上清北教程五分钟后删」* | 纯汉字: 31
+```text
+只不过我比较知道知难而退，发现这是个无底洞之后一普朗克时间跑路了
+```
+- **P-NEW-5** `[2026-12-19T11:01:36]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7865813194 — *续评上一条，提出荒诞「agent swarm + 500B token」方案* | 纯汉字: 48
+```text
+我们使用溜溜梅agent swarm建立forge/neoforge/fabric对原版的Patch base然后根据mod所属的loader pre-process一下Mixin注解到正确的方法和变量顺序就好了，谁赞助我500B token去做这个事情。
+```
+- **P-NEW-6** `[2026-12-20T04:56:55]` https://github.com/SodiumMC/Minecraft-Puzzle/issues/9#issuecomment-7880807158 — *紧接 @SodiumMC 官方《这是一封道歉信》（2026-12-20T04:55:47Z）一分钟后直接拍板* | 纯汉字: 8
+```text
+我建议删除本项目。
+```
+
+#### 4.3.2 `anthropics/rattle#132` — PR Review（1 条）
+- **R-NEW-1** `[2026-12-19T23:02:58]` (APPROVED) https://github.com/anthropics/rattle/pull/132#pullrequestreview-6426921597
+```text
+td
+```
+
+#### 4.3.3 `bi-software/b-music` 维护者回复（实质 1 条；另附 7 条机器人触发指令单列）
+- **BM-NEW-1** `[2026-12-19T05:10:04]` https://github.com/bi-software/b-music/pull/27#issuecomment-7861348866 — *PR #27: `完善一些歌曲提示`*
+```text
+lgtc
+```
+- *以下 7 条均为触发 GitHub Action 审核的纯命令 `@claude review`（不计入词频统计）*：
+  - `[2026-12-19T02:04:22]` https://github.com/bi-software/b-music/pull/28#issuecomment-7858936102 (`#28`)
+  - `[2026-12-19T02:07:08]` https://github.com/bi-software/b-music/pull/27#issuecomment-7858975288 (`#27`)
+  - `[2026-12-19T02:07:14]` https://github.com/bi-software/b-music/pull/25#issuecomment-7858976699 (`#25`)
+  - `[2026-12-19T02:08:31]` https://github.com/bi-software/b-music/pull/26#issuecomment-7858994313 (`#26`)
+  - `[2026-12-19T05:08:42]` https://github.com/bi-software/b-music/pull/27#issuecomment-7861330233 (`#27`)
+  - `[2026-12-19T13:15:15]` https://github.com/bi-software/b-music/pull/32#issuecomment-7867687071 (`#32`)
+  - `[2026-12-19T14:29:03]` https://github.com/bi-software/b-music/pull/35#issuecomment-7868807117 (`#35`)
 
 ---
 ## 五、[Tier-1] 硬核技术锐评长文与 371 楼高能对线实录（Forbric 事件全量）
@@ -1413,3 +1767,7 @@ native 还没写完，暂时不要使用，你接通了也不会提高太多 fps
    - **反差 1（对垃圾项目毒舌 vs 对真技术/真努力尊重）**：喷完 Forbric 后 24 小时手搓 300 行 POC 反杀（`F16`/`F19`）；被骂完转头支持 `OpusMC`（`D09` #30：“我一直反对的是用溜溜梅写狗屎……”）；见 Moon 原作者本尊直接夸 `Love your work`（`D07` #19）；见编译优化硬核读者纠错立刻回 `感谢建议，我会就此修订文章`（`D17` #58）；发现误伤路人立刻 `误伤了😭，抱歉！`（`F12`）。
    - **反差 2（开源维护直球绝不装客气）**：`M10` `useless` / `M09` `我不喜欢“聚合搜索”这个名字。` / `M08` `说白了就是我觉得微软雅黑的英文字体太丑了。` / `M06` `我梦到了一个新的主题系统，等我写就完了。` / `M11` `找个 ai 问一下怎么构建 java maven 项目`。
    - **反差 3（罕见内省时刻）**：`D11` #32 `我需要一些事情来做，让我忘记曾经的自己，compact conversation。`；`D06` #17 `仇恨驱动研究兴趣`；`P00` Bio 公开自嘲 `I only code with Claude and with Cursor I'm sorry` 并在 `R02`/`R04` README 直接贴 AI 花费账单。
+5. **2026-12-21 增量新梗与人格交叉印证锚点**：
+   - 新黑话与梗族演进：`无损音频5.5`（`D-BF` `#34`，指代 Claude 5.5）、`CoreSlop`（`D-NEW` `#58`）、`一普朗克时间跑路了` / `溜溜梅agent swarm` / `500B token`（`P-NEW-4/5`）、`姑且蒙古` / `笔者暂时蒙古`（`D-BF` `#58` / `P-NEW-1`）、`Unity Ready`（`R17`）、`lgtc`（`BM-NEW-1`）、`td`（`R-NEW-1`）。
+   - 冷幽默与反杀金句：`盗版是工作，骂盗版是生活` / `老佛爷付过钱了`（`D-BF`/`D-NEW` `#14`）、`我建议删除本项目。`（`P-NEW-6`）、`那看起来钓的很成功。`（`D-NEW` `#58`）、`小周，想你了`（`D-NEW` `#76`）。
+   - 认账与宽容底色补强：`我承认我引用整个文章是错误的` / `感谢你的建议🤝`（`D-BF` `#58`）、`这也不是特别 meaningless，我觉得挺好玩的毕竟是发视频娱乐，不是做出一些屎炒作`（`D-NEW` `#69`）、`代码相当狗屎不要看了`（`R17`）。

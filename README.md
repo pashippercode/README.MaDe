@@ -22,3 +22,5 @@
 node scripts/lint-cubk.mjs --mode critique path/to/post.md
 # 可选 mode: tech | critique | banter | readme | doc
 ```
+
+本仓库采用MITNC-1.0 LICENSE，注意到NC并非No Cubk也并非禁止Cubk使用他的小克读取仓库。
